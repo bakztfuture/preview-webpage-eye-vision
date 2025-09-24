@@ -2,12 +2,15 @@
 
 [![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-View%20on%20Netlify-00C7B7?style=for-the-badge&logo=netlify)](https://preview-webpage-eye-vision.netlify.app/)
 
-## Overview
-This HTML webpage demonstrates a visual simulation of human eye field of view, allowing users to experience how different regions of human vision perceive content. The simulation includes three distinct vision regions: foveal, parafoveal, and peripheral vision.
+Note: The Netlify demo is for preview only. The recommended way to use this simulator is the [bookmarklet below](#usage-instructions---bookmarklet-recommended) (works on most websites you visit).
+
+This project provides a visual simulation of human eye field of view, allowing users to experience how different regions of human vision perceive content. The simulation includes three distinct vision regions: foveal, parafoveal, and peripheral vision. Available as both a standalone webpage and a universal bookmarklet that works on any website.
 
 ![Vision Simulation Overlay](show%20overall%20rings.png)
 
 *Vision simulation showing the three concentric rings (foveal, parafoveal, peripheral) with blur effects*
+
+
 
 ## Features
 
@@ -21,11 +24,44 @@ This HTML webpage demonstrates a visual simulation of human eye field of view, a
 - **Responsive design** - Adapts to different screen sizes (desktop, tablet, mobile)
 - **Visual indicators** - Color-coded rings and labels for each vision region
 
-### 🎨 Modern Web Design
-- **Clean, professional layout** with gradient header
-- **Article-style content** with centered, readable typography
-- **Responsive navigation** that adapts to screen size
-- **Modern CSS styling** with smooth transitions and hover effects
+
+
+## Usage Instructions - Bookmarklet (Recommended)
+
+Run the simulator on any website via a browser bookmarklet.
+
+![Working wikipedia bookmarket demonstration](wikipedia-bookmarklet.png)
+
+*Demonstration of the vision simulation working correctly on a wikipedia page using the bookmarklet*
+
+
+### Setup
+- Create a new bookmark in your browser’s bookmarks bar
+- Set the Name to: `👁️ Preview Webpage Eye Vision`
+- Set the URL to the following code (paste exactly as one line):
+
+```
+javascript:(()=>{if(window.__visionSim){window.__visionSim.destroy();delete window.__visionSim;return;}const d=document,de=d.documentElement,b=d.body,el=(t,c)=>{const e=d.createElement(t);if(c)e.className=c;return e};const style=el('style');style.id='vs-style';style.textContent=`:root{--cx:50vw;--cy:50vh;--r1:40px;--r2:200px}.vs-btn{position:fixed;top:16px;right:16px;z-index:2147483647;background:#ff6b6b;color:#fff;border:none;padding:10px 14px;border-radius:20px;font:600 14px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.25)}.vs-btn:hover{filter:brightness(1.05)}.vs-overlay,.vs-overlay *{pointer-events:none}.vs-blur-ring,.vs-blur-peri{position:fixed;inset:0;z-index:2147483646;pointer-events:none}.vs-blur-ring{backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);mask-image:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r1),#fff var(--r1) var(--r2),transparent var(--r2));-webkit-mask-image:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r1),#fff var(--r1) var(--r2),transparent var(--r2))}.vs-blur-peri{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);mask-image:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r2),#fff var(--r2));-webkit-mask-image:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r2),#fff var(--r2))}.vs-overlay{position:fixed;inset:0;z-index:2147483647}.vs-ring{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:transparent}.vs-fovea{width:80px;height:80px;border:3px solid #ff6b6b}.vs-para{width:200px;height:200px;border:2px solid #4ecdc4}.vs-peri{width:400px;height:400px;border:2px solid #45b7d1}.vs-label{position:absolute;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);color:#fff;padding:4px 8px;border-radius:6px;font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;pointer-events:none;white-space:nowrap}.vs-l-f{color:#ff6b6b}.vs-l-p{color:#4ecdc4}.vs-l-pe{color:#45b7d1}%60;d.head.appendChild(style);const blurRing=el('div','vs-blur-ring'),blurPeri=el('div','vs-blur-peri'),overlay=el('div','vs-overlay'),f=el('div','vs-ring vs-fovea'),p=el('div','vs-ring vs-para'),pe=el('div','vs-ring vs-peri'),lf=el('div','vs-label vs-l-f'),lp=el('div','vs-label vs-l-p'),lpe=el('div','vs-label vs-l-pe');lf.textContent='Foveal (1–2°)';lp.textContent='Parafoveal (2–5°)';lpe.textContent='Peripheral (>5°)';overlay.append(f,p,pe,lf,lp,lpe);const btn=el('button','vs-btn');btn.textContent='👁%EF%B8%8F Vision On';b.append(blurRing,blurPeri,overlay,btn);function setRadii(){const w=innerWidth;if(w<=480){de.style.setProperty('--r1','25px');de.style.setProperty('--r2','120px');f.style.width=f.style.height='50px';p.style.width=p.style.height='120px';pe.style.width=pe.style.height='250px'}else if(w<=768){de.style.setProperty('--r1','30px');de.style.setProperty('--r2','150px');f.style.width=f.style.height='60px';p.style.width=p.style.height='150px';pe.style.width=pe.style.height='300px'}else{de.style.setProperty('--r1','40px');de.style.setProperty('--r2','200px');f.style.width=f.style.height='80px';p.style.width=p.style.height='200px';pe.style.width=pe.style.height='400px'}}setRadii();let active=true;function move(e){const x=e.clientX,y=e.clientY;de.style.setProperty('--cx',x+'px');de.style.setProperty('--cy',y+'px');f.style.left=p.style.left=pe.style.left=x+'px';f.style.top=p.style.top=pe.style.top=y+'px';const r1=parseFloat(getComputedStyle(de).getPropertyValue('--r1'))||40;const r2=parseFloat(getComputedStyle(de).getPropertyValue('--r2'))||200;lf.style.left=(x+r1)+'px';lf.style.top=(y-r1)+'px';const po=Math.round(r2*0.6);lp.style.left=(x+po)+'px';lp.style.top=(y-po)+'px';const peo=Math.round(r2*0.9+r1);lpe.style.left=(x+peo)+'px';lpe.style.top=(y-peo)+'px'}function onMove(e){if(active)move(e)}function onResize(){setRadii()}addEventListener('mousemove',onMove,{passive:true});addEventListener('resize',onResize);btn.onclick=()=>{active=!active;const dsp=active?'block':'none';blurRing.style.display=blurPeri.style.display=overlay.style.display=dsp;btn.textContent=active?'👁%EF%B8%8F Vision On':'👁%EF%B8%8F Vision Off'};window.__visionSim={destroy(){removeEventListener('mousemove',onMove);removeEventListener('resize',onResize);[blurRing,blurPeri,overlay,btn,style].forEach(n=>n&&n.remove())}};move({clientX:innerWidth/2,clientY:innerHeight/2});})();
+```
+
+### Use
+- Navigate to any website (e.g., news articles, documentation, social media)
+- Click the `👁️ Preview Webpage Eye Vision` bookmark
+- Click the in-page "👁️ Vision On" button to toggle the overlay
+- Click the bookmark again to remove it completely
+
+**Tip**: Rename the bookmark to an emoji (e.g., `👁`) so it's easy to spot on your bookmarks bar. Browsers don't show favicons for `javascript:` URLs.
+
+
+## Usage Instructions - Standalone Webpage
+
+1. **Open the HTML file** in a web browser
+2. **Click the "👁️ Vision Sim" button** in the top-right corner to enable the simulation
+3. **Move your mouse around** the page to see the vision regions follow your cursor
+4. **Observe the blur effects** - content should become sharper as you focus on it
+5. **Click the button again** to disable the simulation
+
+**Note**: This standalone version is primarily for demonstration. The bookmarklet version is recommended for actual use on any website.
 
 ## Scientific Concepts
 
@@ -57,28 +93,22 @@ As you move away from the central fovea, visual acuity decreases rapidly. This s
 
 ## Current Status
 
-### ✅ Vision Simulation Working
-**Current Status**: The vision simulation is now fully functional across the entire webpage. The blur effects work correctly on all content areas including header, main body, and footer.
+### ✅ Fully Functional
+**Current Status**: The vision simulation is fully functional across the entire webpage and as a universal bookmarklet. The blur effects work correctly on all content areas.
 
-**Working Areas**:
-- ✅ Header/Navigation: Works correctly
-- ✅ Main Article Content: Blur effects functioning properly
-- ✅ Footer: Works correctly
-- ✅ Responsive Design: Works on all screen sizes
+**Working Features**:
+- ✅ **Standalone Webpage**: Complete vision simulation with all features
+- ✅ **Universal Bookmarklet**: Works on any website with one click
+- ✅ **Responsive Design**: Adapts to all screen sizes (desktop, tablet, mobile)
+- ✅ **Cross-browser Support**: Works in modern browsers
+- ✅ **Dark Mode Toggle**: Available in both versions
 
 ![Working Navbar Demonstration](working%20navbar.png)
 
 *Demonstration of the vision simulation working correctly across all page areas*
 
-**Technical Implementation**: The simulation now uses CSS mask-based blur layers that create cursor-centered clear regions, ensuring consistent behavior across all content areas regardless of layout or screen size.
+**Technical Implementation**: The simulation uses CSS mask-based blur layers that create cursor-centered clear regions, ensuring consistent behavior across all content areas regardless of layout or screen size.
 
-## Usage Instructions
-
-1. **Open the HTML file** in a web browser
-2. **Click the "👁️ Vision Sim" button** in the top-right corner to enable the simulation
-3. **Move your mouse around** the page to see the vision regions follow your cursor
-4. **Observe the blur effects** - content should become sharper as you focus on it
-5. **Click the button again** to disable the simulation
 
 ## Disclaimer
 
@@ -99,13 +129,14 @@ This simulation is intended for educational and demonstration purposes only. It 
 ## File Structure
 ```
 preview-webpage-eye-vision/
-├── index.html          # Main HTML file with embedded CSS and JavaScript
-├── README.md           # This documentation file
-├── .gitignore          # Git ignore file for version control
-├── netlify.toml        # Netlify deployment configuration
-├── _redirects          # Netlify redirect rules
+├── index.html              # Standalone webpage with embedded CSS and JavaScript
+├── README.md               # This documentation file
+├── .gitignore              # Git ignore file for version control
+├── netlify.toml            # Netlify deployment configuration
+├── _redirects              # Netlify redirect rules
 ├── show overall rings.png  # Screenshot of vision simulation
-└── working navbar.png      # Screenshot of working navbar
+├── working navbar.png      # Screenshot of working navbar
+└── wikipedia-bookmarklet.png # Screenshot of bookmarklet in action
 ```
 
 ## Browser Compatibility
@@ -119,3 +150,5 @@ preview-webpage-eye-vision/
 - Add accessibility features for users with visual impairments
 - Add keyboard navigation support
 - Implement different viewing distance simulations
+- Create browser extension version for easier installation
+- Add customizable vision parameters (region sizes, blur levels)

@@ -1,7 +1,13 @@
 # Human Vision Simulation Webpage
 
+[![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-View%20on%20Netlify-00C7B7?style=for-the-badge&logo=netlify)](https://preview-webpage-eye-vision.netlify.app/)
+
 ## Overview
 This HTML webpage demonstrates a visual simulation of human eye field of view, allowing users to experience how different regions of human vision perceive content. The simulation includes three distinct vision regions: foveal, parafoveal, and peripheral vision.
+
+![Vision Simulation Overlay](show%20overall%20rings.png)
+
+*Vision simulation showing the three concentric rings (foveal, parafoveal, peripheral) with blur effects*
 
 ## Features
 
@@ -50,12 +56,16 @@ As you move away from the central fovea, visual acuity decreases rapidly. This s
 ## Current Known Issues
 
 ### ⚠️ Bug: Body Content Blur Not Working
-**Current Status**: The vision simulation has a known bug where the blur effects do not properly apply to the main body content area. The simulation appears to work correctly on the header/navigation region but fails to unblur the center region when hovering over the main article content.
+**Current Status**: The vision simulation has a known bug where the blur effects do not properly apply to the main body content area. The simulation only works correctly on the header/navigation region when on native device page width but fails to unblur the center region when hovering over the main article content.
 
 **Affected Areas**:
-- ✅ Header/Navigation: Works correctly
+- ✅ Header/Navigation: Works correctly (only on native responsive widths)
 - ❌ Main Article Content: Blur effects not functioning properly
-- ✅ Footer: Works correctly
+- ✅ Footer: Works correctly (only on native responsive width)
+
+![Working Navbar Demonstration](working%20navbar.png)
+
+*Demonstration of the vision simulation working correctly on the header/navigation area*
 
 **Technical Details**: The issue appears to be related to how blur effects are applied to the `.container` element and its child elements. The JavaScript correctly calculates distances and applies classes, but the CSS blur effects are not being properly overridden for the foveal region in the main content area.
 

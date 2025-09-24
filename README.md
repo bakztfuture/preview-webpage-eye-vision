@@ -15,7 +15,7 @@ This HTML webpage demonstrates a visual simulation of human eye field of view, a
 - **Interactive mouse tracking** - Vision regions follow your cursor in real-time
 - **Three distinct vision zones** with scientifically-based measurements:
   - **Foveal Vision (1-2°)**: Central region with highest acuity - completely sharp
-  - **Parafoveal Vision (2-10°)**: Surrounding area with moderate acuity - slightly blurred
+  - **Parafoveal Vision (2-5°)**: Surrounding area with moderate acuity - slightly blurred
   - **Peripheral Vision (>10°)**: Outer region with lowest acuity - heavily blurred
 - **Toggle control** - Enable/disable simulation with the "👁️ Vision Sim" button
 - **Responsive design** - Adapts to different screen sizes (desktop, tablet, mobile)
@@ -34,7 +34,7 @@ The human visual field is divided into three main regions based on visual acuity
 
 1. **Foveal Vision (1-2°)**: The central area of the retina with the highest concentration of cone cells, providing the sharpest vision for detailed tasks like reading.
 
-2. **Parafoveal Vision (2-10°)**: The area surrounding the fovea with slightly reduced acuity, still useful for reading and object recognition.
+2. **Parafoveal Vision (2-5°)**: The area surrounding the fovea with slightly reduced acuity, still useful for reading and object recognition.
 
 3. **Peripheral Vision (>10°)**: The outer regions of the visual field with significantly reduced acuity, primarily used for motion detection and spatial awareness.
 
@@ -44,9 +44,9 @@ As you move away from the central fovea, visual acuity decreases rapidly. This s
 ## Technical Implementation
 
 ### Vision Regions
-- **Foveal region**: 60px diameter (desktop), completely sharp
-- **Parafoveal region**: 300px diameter (desktop), slightly blurred (0.5px)
-- **Peripheral region**: 600px diameter (desktop), heavily blurred (3px)
+- **Foveal region**: 80px diameter (desktop), completely sharp
+- **Parafoveal region**: 200px diameter (desktop), slightly blurred (1.5px)
+- **Peripheral region**: 400px diameter (desktop), heavily blurred (3px)
 
 ### Blur Effects
 - **Cursor-centered mask approach**: Uses CSS radial masks to create clear circular regions around the mouse cursor
@@ -100,7 +100,12 @@ This simulation is intended for educational and demonstration purposes only. It 
 ```
 preview-webpage-eye-vision/
 ├── index.html          # Main HTML file with embedded CSS and JavaScript
-└── README.md           # This documentation file
+├── README.md           # This documentation file
+├── .gitignore          # Git ignore file for version control
+├── netlify.toml        # Netlify deployment configuration
+├── _redirects          # Netlify redirect rules
+├── show overall rings.png  # Screenshot of vision simulation
+└── working navbar.png      # Screenshot of working navbar
 ```
 
 ## Browser Compatibility
@@ -109,7 +114,8 @@ preview-webpage-eye-vision/
 - Responsive design works on desktop, tablet, and mobile devices
 
 ## Future Improvements
-- Fix the body content blur bug
 - Add more scientific accuracy options
 - Implement different vision conditions (color blindness, etc.)
 - Add accessibility features for users with visual impairments
+- Add keyboard navigation support
+- Implement different viewing distance simulations

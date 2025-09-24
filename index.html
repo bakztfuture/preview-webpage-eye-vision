@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Article Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header and Navigation */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700;
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Article Content */
+        .article-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .article-meta {
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .article-content h2 {
+            color: #2c3e50;
+            margin: 2rem 0 1rem 0;
+            font-size: 1.8rem;
+        }
+
+        .article-content h3 {
+            color: #34495e;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.4rem;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content blockquote {
+            border-left: 4px solid #667eea;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #555;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #3498db;
+        }
+
+        /* Vision Simulation Overlay */
+        .vision-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        /* Ensure vision elements are never blurred */
+        .vision-overlay,
+        .vision-overlay *,
+        .vision-toggle {
+            filter: none !important;
+        }
+
+        .vision-region {
+            position: absolute;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+        }
+
+        .foveal-region {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #ff6b6b;
+            background: transparent;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0);
+            z-index: 1001;
+        }
+
+        .parafoveal-region {
+            width: 300px;
+            height: 300px;
+            border: 2px solid #4ecdc4;
+            background: transparent;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .peripheral-region {
+            width: 600px;
+            height: 600px;
+            border: 2px solid #45b7d1;
+            background: transparent;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        .vision-label {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+
+        .foveal-label {
+            color: #ff6b6b;
+        }
+
+        .parafoveal-label {
+            color: #4ecdc4;
+        }
+
+        .peripheral-label {
+            color: #45b7d1;
+        }
+
+        /* Vision Toggle Button */
+        .vision-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .vision-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .vision-toggle.active {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+
+        /* Blur effects for content */
+        .content-blurred {
+            filter: blur(3px);
+            transition: filter 0.3s ease;
+        }
+
+        .content-moderately-blurred {
+            filter: blur(1.5px);
+            transition: filter 0.3s ease;
+        }
+
+        /* Vision simulation - simple direct approach */
+        .vision-simulation-active {
+            /* No body blur - we'll apply blur to individual elements */
+        }
+
+        .vision-simulation-active .vision-overlay,
+        .vision-simulation-active .vision-toggle {
+            filter: none !important;
+        }
+
+        /* Vision region blur levels */
+        .vision-clear-foveal {
+            filter: none !important;
+        }
+
+        .vision-clear-parafoveal {
+            filter: blur(0.5px) !important;
+        }
+
+        .vision-peripheral {
+            filter: blur(3px) !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+            }
+
+            .container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .article-title {
+                font-size: 2rem;
+            }
+
+            .article-content {
+                font-size: 1rem;
+            }
+
+            .foveal-region {
+                width: 45px;
+                height: 45px;
+            }
+
+            .parafoveal-region {
+                width: 225px;
+                height: 225px;
+            }
+
+            .peripheral-region {
+                width: 450px;
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-menu {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .container {
+                margin: 0.5rem;
+                padding: 1rem;
+            }
+
+            .article-title {
+                font-size: 1.8rem;
+            }
+
+            .foveal-region {
+                width: 40px;
+                height: 40px;
+            }
+
+            .parafoveal-region {
+                width: 200px;
+                height: 200px;
+            }
+
+            .peripheral-region {
+                width: 400px;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Vision Toggle Button -->
+    <button class="vision-toggle" id="visionToggle">👁️ Vision Sim</button>
+
+    <!-- Vision Overlay -->
+    <div class="vision-overlay" id="visionOverlay" style="display: none;">
+        <!-- Vision region boundaries -->
+        <div class="vision-region foveal-region" id="fovealRegion"></div>
+        <div class="vision-region parafoveal-region" id="parafovealRegion"></div>
+        <div class="vision-region peripheral-region" id="peripheralRegion"></div>
+        
+        <!-- Labels -->
+        <div class="vision-label foveal-label" id="fovealLabel">Foveal (1-2°)</div>
+        <div class="vision-label parafoveal-label" id="parafovealLabel">Parafoveal (2-10°)</div>
+        <div class="vision-label peripheral-label" id="peripheralLabel">Peripheral (>10°)</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo">YourBrand</a>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#articles">Articles</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <article>
+            <header class="article-header">
+                <h1 class="article-title">Welcome to Our Modern Website</h1>
+                <div class="article-meta">
+                    Published on <time datetime="2024-01-15">January 15, 2024</time> • 5 min read
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>This is a beautifully designed, responsive website template that showcases modern web design principles. The layout is optimized for readability and user experience across all devices.</p>
+
+                <h2>Key Features</h2>
+                <p>Our website template includes several modern features that make it stand out:</p>
+
+                <h3>Responsive Design</h3>
+                <p>The layout automatically adapts to different screen sizes, ensuring a great experience on desktop, tablet, and mobile devices. The content remains readable and accessible across all platforms.</p>
+
+                <h3>Clean Typography</h3>
+                <p>We've carefully selected fonts and spacing to create an optimal reading experience. The typography hierarchy guides readers through the content naturally.</p>
+
+                <blockquote>
+                    "Good design is not just what looks good, but what works well for the user. This template demonstrates both principles beautifully."
+                </blockquote>
+
+                <h3>Modern Styling</h3>
+                <p>The design incorporates contemporary web design trends including subtle gradients, clean shadows, and a professional color scheme that enhances readability and visual appeal.</p>
+
+                <h2>Getting Started</h2>
+                <p>This template provides a solid foundation for building your own website. You can easily customize the colors, fonts, and content to match your brand and requirements.</p>
+
+                <p>Whether you're creating a blog, portfolio, or business website, this template offers the flexibility and professional appearance you need to make a great impression on your visitors.</p>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 YourBrand. All rights reserved.</p>
+            <p>Built with modern web technologies and best practices.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Vision Simulation JavaScript
+        class VisionSimulator {
+            constructor() {
+                this.isActive = false;
+                this.mouseX = 0;
+                this.mouseY = 0;
+                this.animationId = null;
+                
+                this.initializeElements();
+                this.bindEvents();
+            }
+
+            initializeElements() {
+                this.toggleButton = document.getElementById('visionToggle');
+                this.overlay = document.getElementById('visionOverlay');
+                this.fovealRegion = document.getElementById('fovealRegion');
+                this.parafovealRegion = document.getElementById('parafovealRegion');
+                this.peripheralRegion = document.getElementById('peripheralRegion');
+                this.fovealLabel = document.getElementById('fovealLabel');
+                this.parafovealLabel = document.getElementById('parafovealLabel');
+                this.peripheralLabel = document.getElementById('peripheralLabel');
+            }
+
+            bindEvents() {
+                this.toggleButton.addEventListener('click', () => this.toggleVision());
+                document.addEventListener('mousemove', (e) => this.updateMousePosition(e));
+                window.addEventListener('resize', () => this.handleResize());
+            }
+
+            toggleVision() {
+                this.isActive = !this.isActive;
+                
+                if (this.isActive) {
+                    this.overlay.style.display = 'block';
+                    this.toggleButton.classList.add('active');
+                    this.toggleButton.textContent = '👁️ Vision On';
+                    this.startAnimation();
+                } else {
+                    this.overlay.style.display = 'none';
+                    this.toggleButton.classList.remove('active');
+                    this.toggleButton.textContent = '👁️ Vision Sim';
+                    this.stopAnimation();
+                    this.removeBlurEffects();
+                }
+            }
+
+            updateMousePosition(e) {
+                this.mouseX = e.clientX;
+                this.mouseY = e.clientY;
+            }
+
+            startAnimation() {
+                const animate = () => {
+                    if (this.isActive) {
+                        this.updateVisionRegions();
+                        this.updateBlurEffects();
+                        this.animationId = requestAnimationFrame(animate);
+                    }
+                };
+                animate();
+            }
+
+            stopAnimation() {
+                if (this.animationId) {
+                    cancelAnimationFrame(this.animationId);
+                    this.animationId = null;
+                }
+            }
+
+            updateVisionRegions() {
+                // Update foveal region (1-2° - ~60px)
+                this.fovealRegion.style.left = `${this.mouseX}px`;
+                this.fovealRegion.style.top = `${this.mouseY}px`;
+                this.fovealLabel.style.left = `${this.mouseX + 40}px`;
+                this.fovealLabel.style.top = `${this.mouseY - 40}px`;
+
+                // Update parafoveal region (2-10° - ~300px)
+                this.parafovealRegion.style.left = `${this.mouseX}px`;
+                this.parafovealRegion.style.top = `${this.mouseY}px`;
+                this.parafovealLabel.style.left = `${this.mouseX + 180}px`;
+                this.parafovealLabel.style.top = `${this.mouseY - 180}px`;
+
+                // Update peripheral region (>10° - ~600px)
+                this.peripheralRegion.style.left = `${this.mouseX}px`;
+                this.peripheralRegion.style.top = `${this.mouseY}px`;
+                this.peripheralLabel.style.left = `${this.mouseX + 320}px`;
+                this.peripheralLabel.style.top = `${this.mouseY - 320}px`;
+            }
+
+            updateBlurEffects() {
+                // Apply vision simulation class to body
+                document.body.classList.add('vision-simulation-active');
+                
+                // Target major content blocks only
+                const contentElements = document.querySelectorAll('header, .container, .footer');
+                
+                contentElements.forEach(element => {
+                    // Skip vision overlay elements
+                    if (element.closest('.vision-overlay') || element.classList.contains('vision-toggle')) {
+                        return;
+                    }
+                    
+                    // Remove all blur classes
+                    element.classList.remove('content-blurred', 'content-moderately-blurred', 'vision-clear-foveal', 'vision-clear-parafoveal', 'vision-peripheral');
+                    
+                    const rect = element.getBoundingClientRect();
+                    const elementCenterX = rect.left + rect.width / 2;
+                    const elementCenterY = rect.top + rect.height / 2;
+                    
+                    const distance = Math.sqrt(
+                        Math.pow(this.mouseX - elementCenterX, 2) + 
+                        Math.pow(this.mouseY - elementCenterY, 2)
+                    );
+
+                    // Apply blur based on distance from mouse
+                    if (distance <= 30) { // Foveal region (1-2°) - completely clear
+                        element.classList.add('vision-clear-foveal');
+                    } else if (distance <= 150) { // Parafoveal region (2-10°) - slightly blurred
+                        element.classList.add('vision-clear-parafoveal');
+                    } else { // Peripheral region (>10°) - heavily blurred
+                        element.classList.add('vision-peripheral');
+                    }
+                });
+            }
+
+            removeBlurEffects() {
+                document.body.classList.remove('vision-simulation-active');
+                const contentElements = document.querySelectorAll('header, .container, .footer');
+                contentElements.forEach(element => {
+                    element.classList.remove('content-blurred', 'content-moderately-blurred', 'vision-clear-foveal', 'vision-clear-parafoveal', 'vision-peripheral');
+                });
+            }
+
+            handleResize() {
+                // Adjust vision region sizes for different screen sizes
+                const isMobile = window.innerWidth <= 768;
+                const isSmallMobile = window.innerWidth <= 480;
+                
+                if (isSmallMobile) {
+                    this.fovealRegion.style.width = '50px';
+                    this.fovealRegion.style.height = '50px';
+                    this.parafovealRegion.style.width = '120px';
+                    this.parafovealRegion.style.height = '120px';
+                    this.peripheralRegion.style.width = '250px';
+                    this.peripheralRegion.style.height = '250px';
+                } else if (isMobile) {
+                    this.fovealRegion.style.width = '60px';
+                    this.fovealRegion.style.height = '60px';
+                    this.parafovealRegion.style.width = '150px';
+                    this.parafovealRegion.style.height = '150px';
+                    this.peripheralRegion.style.width = '300px';
+                    this.peripheralRegion.style.height = '300px';
+                } else {
+                    this.fovealRegion.style.width = '80px';
+                    this.fovealRegion.style.height = '80px';
+                    this.parafovealRegion.style.width = '200px';
+                    this.parafovealRegion.style.height = '200px';
+                    this.peripheralRegion.style.width = '400px';
+                    this.peripheralRegion.style.height = '400px';
+                }
+            }
+        }
+
+        // Initialize the vision simulator when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new VisionSimulator();
+        });
+    </script>
+</body>
+</html>

@@ -266,6 +266,32 @@
             background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
         }
 
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 200px;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark-mode-toggle.active {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
         /* Blur effects for content */
         .content-blurred {
             filter: blur(3px);
@@ -298,6 +324,95 @@
 
         .vision-peripheral {
             filter: blur(3px) !important;
+        }
+
+        /* Dark Mode Styles */
+        .dark-mode {
+            background-color: #1a1a1a !important;
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+        }
+
+        .dark-mode .container {
+            background: #2d2d2d !important;
+            color: #e0e0e0 !important;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        .dark-mode .article-title {
+            color: #ffffff !important;
+        }
+
+        .dark-mode .article-content {
+            color: #e0e0e0 !important;
+        }
+
+        .dark-mode .article-content h2 {
+            color: #ffffff !important;
+        }
+
+        .dark-mode .article-content h3 {
+            color: #f0f0f0 !important;
+        }
+
+        .dark-mode .article-content blockquote {
+            background: #3a3a3a !important;
+            color: #d0d0d0 !important;
+            border-left-color: #667eea !important;
+        }
+
+        .dark-mode .footer {
+            background: #2c3e50 !important;
+        }
+
+        .dark-mode .footer-links a {
+            color: #bdc3c7 !important;
+        }
+
+        .dark-mode .footer-links a:hover {
+            color: #3498db !important;
+        }
+
+        /* Enhanced vision labels for dark mode */
+        .dark-mode .vision-label {
+            background: rgba(0, 0, 0, 0.9) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        .dark-mode .foveal-label {
+            color: #ff6b6b !important;
+            border-color: #ff6b6b !important;
+        }
+
+        .dark-mode .parafoveal-label {
+            color: #4ecdc4 !important;
+            border-color: #4ecdc4 !important;
+        }
+
+        .dark-mode .peripheral-label {
+            color: #45b7d1 !important;
+            border-color: #45b7d1 !important;
+        }
+
+        /* Enhanced vision regions for dark mode */
+        .dark-mode .foveal-region {
+            border-color: #ff6b6b !important;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .dark-mode .parafoveal-region {
+            border-color: #4ecdc4 !important;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .dark-mode .peripheral-region {
+            border-color: #45b7d1 !important;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.2) !important;
         }
 
         /* Responsive Design */
@@ -375,6 +490,9 @@
 <body>
     <!-- Vision Toggle Button -->
     <button class="vision-toggle" id="visionToggle">👁️ Vision Sim</button>
+
+    <!-- Dark Mode Toggle Button -->
+    <button class="dark-mode-toggle" id="darkModeToggle">🌙 Dark Mode</button>
 
     <!-- Vision Overlay -->
     <div class="vision-overlay" id="visionOverlay" style="display: none;">
@@ -460,6 +578,7 @@
                 this.mouseX = 0;
                 this.mouseY = 0;
                 this.animationId = null;
+                this.isDarkMode = false;
                 
                 this.initializeElements();
                 this.bindEvents();
@@ -467,6 +586,7 @@
 
             initializeElements() {
                 this.toggleButton = document.getElementById('visionToggle');
+                this.darkModeToggle = document.getElementById('darkModeToggle');
                 this.overlay = document.getElementById('visionOverlay');
                 this.fovealRegion = document.getElementById('fovealRegion');
                 this.parafovealRegion = document.getElementById('parafovealRegion');
@@ -478,6 +598,7 @@
 
             bindEvents() {
                 this.toggleButton.addEventListener('click', () => this.toggleVision());
+                this.darkModeToggle.addEventListener('click', () => this.toggleDarkMode());
                 document.addEventListener('mousemove', (e) => this.updateMousePosition(e));
                 window.addEventListener('resize', () => this.handleResize());
             }
@@ -496,6 +617,20 @@
                     this.toggleButton.textContent = '👁️ Vision Sim';
                     this.stopAnimation();
                     this.removeBlurEffects();
+                }
+            }
+
+            toggleDarkMode() {
+                this.isDarkMode = !this.isDarkMode;
+                
+                if (this.isDarkMode) {
+                    document.body.classList.add('dark-mode');
+                    this.darkModeToggle.classList.add('active');
+                    this.darkModeToggle.textContent = '☀️ Light Mode';
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    this.darkModeToggle.classList.remove('active');
+                    this.darkModeToggle.textContent = '🌙 Dark Mode';
                 }
             }
 
@@ -547,7 +682,7 @@
                 document.body.classList.add('vision-simulation-active');
                 
                 // Target major content blocks only
-                const contentElements = document.querySelectorAll('header, .container, .footer');
+                const contentElements = document.querySelectorAll('header, main, article, h1, h2, h3, p, blockquote, .container, .footer');
                 
                 contentElements.forEach(element => {
                     // Skip vision overlay elements
@@ -580,7 +715,7 @@
 
             removeBlurEffects() {
                 document.body.classList.remove('vision-simulation-active');
-                const contentElements = document.querySelectorAll('header, .container, .footer');
+                const contentElements = document.querySelectorAll('header, main, article, h1, h2, h3, p, blockquote, .container, .footer');
                 contentElements.forEach(element => {
                     element.classList.remove('content-blurred', 'content-moderately-blurred', 'vision-clear-foveal', 'vision-clear-parafoveal', 'vision-peripheral');
                 });

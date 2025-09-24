@@ -181,6 +181,41 @@
             filter: none !important;
         }
 
+        /* Cursor-centered blur masks driven by CSS variables */
+        :root {
+            --cx: 50vw;      /* cursor x */
+            --cy: 50vh;      /* cursor y */
+            --r1: 30px;      /* foveal radius */
+            --r2: 150px;     /* parafoveal outer radius */
+        }
+
+        .vision-blur-ring,
+        .vision-blur-peripheral {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Slight blur between r1 and r2 (parafoveal ring) */
+        .vision-blur-ring {
+            backdrop-filter: blur(1.5px);
+            -webkit-backdrop-filter: blur(1.5px);
+            mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r1), #ffffff var(--r1) var(--r2), transparent var(--r2));
+            -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r1), #ffffff var(--r1) var(--r2), transparent var(--r2));
+        }
+
+        /* Heavier blur outside r2 (peripheral) */
+        .vision-blur-peripheral {
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r2), #ffffff var(--r2));
+            -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r2), #ffffff var(--r2));
+        }
+
         .vision-region {
             position: absolute;
             border-radius: 50%;
@@ -495,6 +530,8 @@
     <button class="dark-mode-toggle" id="darkModeToggle">🌙 Dark Mode</button>
 
     <!-- Vision Overlay -->
+    <div class="vision-blur-ring" id="visionBlurRing" style="display: none;"></div>
+    <div class="vision-blur-peripheral" id="visionBlurPeripheral" style="display: none;"></div>
     <div class="vision-overlay" id="visionOverlay" style="display: none;">
         <!-- Vision region boundaries -->
         <div class="vision-region foveal-region" id="fovealRegion"></div>
@@ -503,7 +540,7 @@
         
         <!-- Labels -->
         <div class="vision-label foveal-label" id="fovealLabel">Foveal (1-2°)</div>
-        <div class="vision-label parafoveal-label" id="parafovealLabel">Parafoveal (2-10°)</div>
+        <div class="vision-label parafoveal-label" id="parafovealLabel">Parafoveal (2-5°)</div>
         <div class="vision-label peripheral-label" id="peripheralLabel">Peripheral (>10°)</div>
     </div>
 
@@ -588,6 +625,8 @@
                 this.toggleButton = document.getElementById('visionToggle');
                 this.darkModeToggle = document.getElementById('darkModeToggle');
                 this.overlay = document.getElementById('visionOverlay');
+                this.blurRing = document.getElementById('visionBlurRing');
+                this.blurPeripheral = document.getElementById('visionBlurPeripheral');
                 this.fovealRegion = document.getElementById('fovealRegion');
                 this.parafovealRegion = document.getElementById('parafovealRegion');
                 this.peripheralRegion = document.getElementById('peripheralRegion');
@@ -608,11 +647,15 @@
                 
                 if (this.isActive) {
                     this.overlay.style.display = 'block';
+                    this.blurRing.style.display = 'block';
+                    this.blurPeripheral.style.display = 'block';
                     this.toggleButton.classList.add('active');
                     this.toggleButton.textContent = '👁️ Vision On';
                     this.startAnimation();
                 } else {
                     this.overlay.style.display = 'none';
+                    this.blurRing.style.display = 'none';
+                    this.blurPeripheral.style.display = 'none';
                     this.toggleButton.classList.remove('active');
                     this.toggleButton.textContent = '👁️ Vision Sim';
                     this.stopAnimation();
@@ -658,58 +701,44 @@
             }
 
             updateVisionRegions() {
+                // Update CSS variables for cursor-centered masks
+                document.documentElement.style.setProperty('--cx', `${this.mouseX}px`);
+                document.documentElement.style.setProperty('--cy', `${this.mouseY}px`);
+
                 // Update foveal region (1-2° - ~60px)
                 this.fovealRegion.style.left = `${this.mouseX}px`;
                 this.fovealRegion.style.top = `${this.mouseY}px`;
-                this.fovealLabel.style.left = `${this.mouseX + 40}px`;
-                this.fovealLabel.style.top = `${this.mouseY - 40}px`;
+                // Offset the label by foveal radius (r1) for consistency across breakpoints
+                const r1 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r1')) || 40;
+                this.fovealLabel.style.left = `${this.mouseX + r1}px`;
+                this.fovealLabel.style.top = `${this.mouseY - r1}px`;
 
                 // Update parafoveal region (2-10° - ~300px)
                 this.parafovealRegion.style.left = `${this.mouseX}px`;
                 this.parafovealRegion.style.top = `${this.mouseY}px`;
-                this.parafovealLabel.style.left = `${this.mouseX + 180}px`;
-                this.parafovealLabel.style.top = `${this.mouseY - 180}px`;
+                // Place parafoveal label outside the ring at ~0.6*r2
+                const r2 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r2')) || 200;
+                const paraOffset = Math.round(r2 * 0.6);
+                this.parafovealLabel.style.left = `${this.mouseX + paraOffset}px`;
+                this.parafovealLabel.style.top = `${this.mouseY - paraOffset}px`;
 
                 // Update peripheral region (>10° - ~600px)
                 this.peripheralRegion.style.left = `${this.mouseX}px`;
                 this.peripheralRegion.style.top = `${this.mouseY}px`;
-                this.peripheralLabel.style.left = `${this.mouseX + 320}px`;
-                this.peripheralLabel.style.top = `${this.mouseY - 320}px`;
+                // Nudge peripheral label a bit beyond r2
+                const periOffset = Math.round(r2 * 0.9 + r1);
+                this.peripheralLabel.style.left = `${this.mouseX + periOffset}px`;
+                this.peripheralLabel.style.top = `${this.mouseY - periOffset}px`;
             }
 
             updateBlurEffects() {
-                // Apply vision simulation class to body
+                // Ensure simulation class present (for any global styles)
                 document.body.classList.add('vision-simulation-active');
-                
-                // Target major content blocks only
-                const contentElements = document.querySelectorAll('header, main, article, h1, h2, h3, p, blockquote, .container, .footer');
-                
-                contentElements.forEach(element => {
-                    // Skip vision overlay elements
-                    if (element.closest('.vision-overlay') || element.classList.contains('vision-toggle')) {
-                        return;
-                    }
-                    
-                    // Remove all blur classes
-                    element.classList.remove('content-blurred', 'content-moderately-blurred', 'vision-clear-foveal', 'vision-clear-parafoveal', 'vision-peripheral');
-                    
-                    const rect = element.getBoundingClientRect();
-                    const elementCenterX = rect.left + rect.width / 2;
-                    const elementCenterY = rect.top + rect.height / 2;
-                    
-                    const distance = Math.sqrt(
-                        Math.pow(this.mouseX - elementCenterX, 2) + 
-                        Math.pow(this.mouseY - elementCenterY, 2)
-                    );
 
-                    // Apply blur based on distance from mouse
-                    if (distance <= 30) { // Foveal region (1-2°) - completely clear
-                        element.classList.add('vision-clear-foveal');
-                    } else if (distance <= 150) { // Parafoveal region (2-10°) - slightly blurred
-                        element.classList.add('vision-clear-parafoveal');
-                    } else { // Peripheral region (>10°) - heavily blurred
-                        element.classList.add('vision-peripheral');
-                    }
+                // Rely entirely on fixed masked blur layers; clear residual classes
+                const toClear = document.querySelectorAll('.vision-clear-foveal, .vision-clear-parafoveal, .vision-peripheral, .content-blurred, .content-moderately-blurred');
+                toClear.forEach(el => {
+                    el.classList.remove('vision-clear-foveal', 'vision-clear-parafoveal', 'vision-peripheral', 'content-blurred', 'content-moderately-blurred');
                 });
             }
 
@@ -733,6 +762,8 @@
                     this.parafovealRegion.style.height = '120px';
                     this.peripheralRegion.style.width = '250px';
                     this.peripheralRegion.style.height = '250px';
+                    document.documentElement.style.setProperty('--r1', '25px');
+                    document.documentElement.style.setProperty('--r2', '120px');
                 } else if (isMobile) {
                     this.fovealRegion.style.width = '60px';
                     this.fovealRegion.style.height = '60px';
@@ -740,6 +771,8 @@
                     this.parafovealRegion.style.height = '150px';
                     this.peripheralRegion.style.width = '300px';
                     this.peripheralRegion.style.height = '300px';
+                    document.documentElement.style.setProperty('--r1', '30px');
+                    document.documentElement.style.setProperty('--r2', '150px');
                 } else {
                     this.fovealRegion.style.width = '80px';
                     this.fovealRegion.style.height = '80px';
@@ -747,6 +780,8 @@
                     this.parafovealRegion.style.height = '200px';
                     this.peripheralRegion.style.width = '400px';
                     this.peripheralRegion.style.height = '400px';
+                    document.documentElement.style.setProperty('--r1', '40px');
+                    document.documentElement.style.setProperty('--r2', '200px');
                 }
             }
         }

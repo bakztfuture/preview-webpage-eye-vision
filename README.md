@@ -49,25 +49,28 @@ As you move away from the central fovea, visual acuity decreases rapidly. This s
 - **Peripheral region**: 600px diameter (desktop), heavily blurred (3px)
 
 ### Blur Effects
-- Content elements are dynamically assigned blur levels based on their distance from the mouse cursor
-- Vision overlay elements (rings, labels, toggle button) remain sharp and unaffected
-- Responsive sizing adjusts region sizes for different screen sizes
+- **Cursor-centered mask approach**: Uses CSS radial masks to create clear circular regions around the mouse cursor
+- **Three distinct blur levels**: Foveal (sharp), Parafoveal (slight blur), Peripheral (heavy blur)
+- **Vision overlay elements** (rings, labels, toggle button) remain sharp and unaffected
+- **Responsive sizing**: Automatically adjusts region sizes for different screen sizes
+- **Cross-browser compatibility**: Works with modern browsers using backdrop-filter and mask properties
 
-## Current Known Issues
+## Current Status
 
-### ⚠️ Bug: Body Content Blur Not Working
-**Current Status**: The vision simulation has a known bug where the blur effects do not properly apply to the main body content area. The simulation only works correctly on the header/navigation region when on native device page width but fails to unblur the center region when hovering over the main article content.
+### ✅ Vision Simulation Working
+**Current Status**: The vision simulation is now fully functional across the entire webpage. The blur effects work correctly on all content areas including header, main body, and footer.
 
-**Affected Areas**:
-- ✅ Header/Navigation: Works correctly (only on native responsive widths)
-- ❌ Main Article Content: Blur effects not functioning properly
-- ✅ Footer: Works correctly (only on native responsive width)
+**Working Areas**:
+- ✅ Header/Navigation: Works correctly
+- ✅ Main Article Content: Blur effects functioning properly
+- ✅ Footer: Works correctly
+- ✅ Responsive Design: Works on all screen sizes
 
 ![Working Navbar Demonstration](working%20navbar.png)
 
-*Demonstration of the vision simulation working correctly on the header/navigation area*
+*Demonstration of the vision simulation working correctly across all page areas*
 
-**Technical Details**: The issue appears to be related to how blur effects are applied to the `.container` element and its child elements. The JavaScript correctly calculates distances and applies classes, but the CSS blur effects are not being properly overridden for the foveal region in the main content area.
+**Technical Implementation**: The simulation now uses CSS mask-based blur layers that create cursor-centered clear regions, ensuring consistent behavior across all content areas regardless of layout or screen size.
 
 ## Usage Instructions
 

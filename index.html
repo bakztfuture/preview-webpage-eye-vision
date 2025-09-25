@@ -340,7 +340,8 @@
 
         /* Vision simulation - simple direct approach */
         .vision-simulation-active {
-            /* No body blur - we'll apply blur to individual elements */
+            /* Vision simulation is active - blur effects handled by overlay elements */
+            position: relative;
         }
 
         .vision-simulation-active .vision-overlay,
@@ -450,6 +451,136 @@
             box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.2) !important;
         }
 
+        /* Disclaimer Styles */
+        .disclaimer-overlay {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.4;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+
+        .disclaimer-overlay.show {
+            display: block;
+        }
+
+        .disclaimer-title {
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .disclaimer-text {
+            margin-bottom: 8px;
+        }
+
+        .disclaimer-link {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .disclaimer-link:hover {
+            color: #45b7d1;
+            text-decoration: underline;
+        }
+
+        .disclaimer-close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .disclaimer-close:hover {
+            color: white;
+        }
+
+        /* Footer Disclaimer */
+        .footer-disclaimer {
+            background: #34495e;
+            color: #bdc3c7;
+            padding: 20px 0;
+            margin-top: 0;
+            border-top: 1px solid #2c3e50;
+        }
+
+        .footer-disclaimer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .footer-disclaimer-title {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .footer-disclaimer-text {
+            margin-bottom: 8px;
+        }
+
+        .footer-disclaimer-link {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .footer-disclaimer-link:hover {
+            color: #5dade2;
+            text-decoration: underline;
+        }
+
+        /* Dark mode disclaimer styles */
+        .dark-mode .disclaimer-overlay {
+            background: rgba(20, 20, 20, 0.95) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .dark-mode .footer-disclaimer {
+            background: #1a252f !important;
+            border-top-color: #2c3e50 !important;
+        }
+
+        .dark-mode .footer-disclaimer-title {
+            color: #e74c3c !important;
+        }
+
+        .dark-mode .footer-disclaimer-text {
+            color: #bdc3c7 !important;
+        }
+
+        .dark-mode .footer-disclaimer-link {
+            color: #3498db !important;
+        }
+
+        .dark-mode .footer-disclaimer-link:hover {
+            color: #5dade2 !important;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .nav-container {
@@ -544,6 +675,31 @@
         <div class="vision-label peripheral-label" id="peripheralLabel">Peripheral (>10°)</div>
     </div>
 
+    <!-- Disclaimer Overlay (shows when vision sim is active) -->
+    <div class="disclaimer-overlay" id="disclaimerOverlay">
+        <button class="disclaimer-close" id="disclaimerClose">&times;</button>
+        <div class="disclaimer-title">⚠️ Scientific & Legal Disclaimer</div>
+        <div class="disclaimer-text">
+            This vision simulation is for educational purposes only and is not scientifically accurate. 
+            Individual visual acuity varies significantly based on age, health, screen distance, and other factors.
+        </div>
+        <div class="disclaimer-text">
+            <strong>Not for medical, diagnostic, or scientific use.</strong> This simulation should not be used 
+            to assess visual health or replace professional eye examinations.
+        </div>
+        <div class="disclaimer-text">
+            <a href="https://github.com/bakztfuture/preview-webpage-eye-vision" target="_blank" class="disclaimer-link">
+                View source code and documentation →
+            </a>
+        </div>
+        <div class="disclaimer-text">
+            <strong>License:</strong> This project is licensed under the MIT License. 
+            <a href="https://github.com/bakztfuture/preview-webpage-eye-vision/blob/main/LICENSE" target="_blank" class="disclaimer-link">
+                View license details →
+            </a>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="header">
         <nav class="nav-container">
@@ -607,6 +763,32 @@
         </div>
     </footer>
 
+    <!-- Footer Disclaimer -->
+    <div class="footer-disclaimer">
+        <div class="footer-disclaimer-content">
+            <div class="footer-disclaimer-title">⚠️ Scientific & Legal Disclaimer</div>
+            <div class="footer-disclaimer-text">
+                This vision simulation is for educational purposes only and is not scientifically accurate. 
+                Individual visual acuity varies significantly based on age, health, screen distance, and other factors.
+            </div>
+            <div class="footer-disclaimer-text">
+                <strong>Not for medical, diagnostic, or scientific use.</strong> This simulation should not be used 
+                to assess visual health or replace professional eye examinations.
+            </div>
+            <div class="footer-disclaimer-text">
+                <a href="https://github.com/bakztfuture/preview-webpage-eye-vision" target="_blank" class="footer-disclaimer-link">
+                    View source code and documentation on GitHub →
+                </a>
+            </div>
+            <div class="footer-disclaimer-text">
+                <strong>License:</strong> This project is licensed under the MIT License. 
+                <a href="https://github.com/bakztfuture/preview-webpage-eye-vision/blob/main/LICENSE" target="_blank" class="footer-disclaimer-link">
+                    View license details →
+                </a>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Vision Simulation JavaScript
         class VisionSimulator {
@@ -633,11 +815,14 @@
                 this.fovealLabel = document.getElementById('fovealLabel');
                 this.parafovealLabel = document.getElementById('parafovealLabel');
                 this.peripheralLabel = document.getElementById('peripheralLabel');
+                this.disclaimerOverlay = document.getElementById('disclaimerOverlay');
+                this.disclaimerClose = document.getElementById('disclaimerClose');
             }
 
             bindEvents() {
                 this.toggleButton.addEventListener('click', () => this.toggleVision());
                 this.darkModeToggle.addEventListener('click', () => this.toggleDarkMode());
+                this.disclaimerClose.addEventListener('click', () => this.hideDisclaimer());
                 document.addEventListener('mousemove', (e) => this.updateMousePosition(e));
                 window.addEventListener('resize', () => this.handleResize());
             }
@@ -651,6 +836,7 @@
                     this.blurPeripheral.style.display = 'block';
                     this.toggleButton.classList.add('active');
                     this.toggleButton.textContent = '👁️ Vision On';
+                    this.showDisclaimer();
                     this.startAnimation();
                 } else {
                     this.overlay.style.display = 'none';
@@ -658,6 +844,7 @@
                     this.blurPeripheral.style.display = 'none';
                     this.toggleButton.classList.remove('active');
                     this.toggleButton.textContent = '👁️ Vision Sim';
+                    this.hideDisclaimer();
                     this.stopAnimation();
                     this.removeBlurEffects();
                 }
@@ -675,6 +862,14 @@
                     this.darkModeToggle.classList.remove('active');
                     this.darkModeToggle.textContent = '🌙 Dark Mode';
                 }
+            }
+
+            showDisclaimer() {
+                this.disclaimerOverlay.classList.add('show');
+            }
+
+            hideDisclaimer() {
+                this.disclaimerOverlay.classList.remove('show');
             }
 
             updateMousePosition(e) {
